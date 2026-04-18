@@ -1,0 +1,442 @@
+{
+  "BTCUSDT": {
+    "P0": 60000.0,
+    "T0": 328,
+    "volumen_usd": 1234381647.0,
+    "ultimo_precio": 76218.22,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:19.240915+00:00"
+  },
+  "BNBUSDT": {
+    "P0": 570.06,
+    "T0": 328,
+    "volumen_usd": 77370486.0,
+    "ultimo_precio": 632.6,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:19.334410+00:00"
+  },
+  "XRPUSDT": {
+    "P0": 1.1172,
+    "T0": 328,
+    "volumen_usd": 133501358.0,
+    "ultimo_precio": 1.436,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:19.339957+00:00"
+  },
+  "ADAUSDT": {
+    "P0": 0.2205,
+    "T0": 328,
+    "volumen_usd": 33644138.0,
+    "ultimo_precio": 0.251,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:19.347158+00:00"
+  },
+  "ETHUSDT": {
+    "P0": 1537.26,
+    "T0": 38,
+    "volumen_usd": 694580355.0,
+    "ultimo_precio": 2358.06,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:19.361146+00:00"
+  },
+  "LTCUSDT": {
+    "P0": 45.07,
+    "T0": 328,
+    "volumen_usd": 14643955.0,
+    "ultimo_precio": 55.98,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:19.370641+00:00"
+  },
+  "XLMUSDT": {
+    "P0": 0.1362,
+    "T0": 328,
+    "volumen_usd": 6932008.0,
+    "ultimo_precio": 0.1694,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:19.640495+00:00"
+  },
+  "TRXUSDT": {
+    "P0": 0.2396,
+    "T0": 35,
+    "volumen_usd": 34016792.0,
+    "ultimo_precio": 0.3282,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:19.703020+00:00"
+  },
+  "ETCUSDT": {
+    "P0": 7.0,
+    "T0": 209,
+    "volumen_usd": 3472825.0,
+    "ultimo_precio": 8.56,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:19.707693+00:00"
+  },
+  "LINKUSDT": {
+    "P0": 7.15,
+    "T0": 328,
+    "volumen_usd": 25450913.0,
+    "ultimo_precio": 9.38,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:19.716612+00:00"
+  },
+  "ZECUSDT": {
+    "P0": 30.42,
+    "T0": 36,
+    "volumen_usd": 82985621.0,
+    "ultimo_precio": 323.49,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:20.052156+00:00"
+  },
+  "FETUSDT": {
+    "P0": 0.113,
+    "T0": 209,
+    "volumen_usd": 15895745.0,
+    "ultimo_precio": 0.2246,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:20.058326+00:00"
+  },
+  "DASHUSDT": {
+    "P0": 17.4,
+    "T0": 99,
+    "volumen_usd": 13692857.0,
+    "ultimo_precio": 35.1,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:20.255782+00:00"
+  },
+  "BCHUSDT": {
+    "P0": 331.5,
+    "T0": 36,
+    "volumen_usd": 8444161.0,
+    "ultimo_precio": 446.0,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:21.285796+00:00"
+  },
+  "EURUSDT": {
+    "P0": 1.06,
+    "T0": 209,
+    "volumen_usd": 22985304.0,
+    "ultimo_precio": 1.1766,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:21.348675+00:00"
+  },
+  "SOLUSDT": {
+    "P0": 67.5,
+    "T0": 328,
+    "volumen_usd": 246374702.0,
+    "ultimo_precio": 86.84,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:21.609740+00:00"
+  },
+  "COMPUSDT": {
+    "P0": 9.81,
+    "T0": 209,
+    "volumen_usd": 2708547.0,
+    "ultimo_precio": 25.94,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:21.923824+00:00"
+  },
+  "ZENUSDT": {
+    "P0": 4.939,
+    "T0": 328,
+    "volumen_usd": 3782819.0,
+    "ultimo_precio": 5.784,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:21.973090+00:00"
+  },
+  "CRVUSDT": {
+    "P0": 0.1805,
+    "T0": 209,
+    "volumen_usd": 3940507.0,
+    "ultimo_precio": 0.2305,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:22.338272+00:00"
+  },
+  "DOTUSDT": {
+    "P0": 0.633,
+    "T0": 209,
+    "volumen_usd": 9229016.0,
+    "ultimo_precio": 1.289,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:22.500811+00:00"
+  },
+  "TRBUSDT": {
+    "P0": 7.5,
+    "T0": 209,
+    "volumen_usd": 2624384.0,
+    "ultimo_precio": 19.48,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:22.572884+00:00"
+  },
+  "PAXGUSDT": {
+    "P0": 3142.0,
+    "T0": 61,
+    "volumen_usd": 36701291.0,
+    "ultimo_precio": 4786.92,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:22.584589+00:00"
+  },
+  "UNIUSDT": {
+    "P0": 2.0,
+    "T0": 209,
+    "volumen_usd": 11645656.0,
+    "ultimo_precio": 3.364,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:22.951859+00:00"
+  },
+  "AVAXUSDT": {
+    "P0": 7.55,
+    "T0": 328,
+    "volumen_usd": 24049694.0,
+    "ultimo_precio": 9.39,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:23.125313+00:00"
+  },
+  "AAVEUSDT": {
+    "P0": 79.51,
+    "T0": 209,
+    "volumen_usd": 12426842.0,
+    "ultimo_precio": 111.4,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:23.181202+00:00"
+  },
+  "FILUSDT": {
+    "P0": 0.32,
+    "T0": 209,
+    "volumen_usd": 6897143.0,
+    "ultimo_precio": 0.955,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:23.201552+00:00"
+  },
+  "NEARUSDT": {
+    "P0": 0.841,
+    "T0": 328,
+    "volumen_usd": 16882324.0,
+    "ultimo_precio": 1.38,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:23.215531+00:00"
+  },
+  "INJUSDT": {
+    "P0": 2.65,
+    "T0": 328,
+    "volumen_usd": 2410871.0,
+    "ultimo_precio": 3.274,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:23.267518+00:00"
+  },
+  "OGUSDT": {
+    "P0": 2.426,
+    "T0": 373,
+    "volumen_usd": 2252505.0,
+    "ultimo_precio": 3.11,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:23.793475+00:00"
+  },
+  "CAKEUSDT": {
+    "P0": 1.169,
+    "T0": 346,
+    "volumen_usd": 3479247.0,
+    "ultimo_precio": 1.539,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:24.118168+00:00"
+  },
+  "ARUSDT": {
+    "P0": 1.26,
+    "T0": 209,
+    "volumen_usd": 3508702.0,
+    "ultimo_precio": 2.03,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:24.687534+00:00"
+  },
+  "ICPUSDT": {
+    "P0": 1.16,
+    "T0": 209,
+    "volumen_usd": 4459886.0,
+    "ultimo_precio": 2.536,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:24.872557+00:00"
+  },
+  "DEXEUSDT": {
+    "P0": 0.136,
+    "T0": 209,
+    "volumen_usd": 2932275.0,
+    "ultimo_precio": 13.806,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:25.063090+00:00"
+  },
+  "RAYUSDT": {
+    "P0": 0.501,
+    "T0": 328,
+    "volumen_usd": 2353667.0,
+    "ultimo_precio": 0.667,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:25.178507+00:00"
+  },
+  "MOVRUSDT": {
+    "P0": 0.978,
+    "T0": 379,
+    "volumen_usd": 5563512.0,
+    "ultimo_precio": 2.251,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:26.149863+00:00"
+  },
+  "LDOUSDT": {
+    "P0": 0.2314,
+    "T0": 209,
+    "volumen_usd": 3859100.0,
+    "ultimo_precio": 0.4065,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:27.524958+00:00"
+  },
+  "APTUSDT": {
+    "P0": 0.747,
+    "T0": 209,
+    "volumen_usd": 6717549.0,
+    "ultimo_precio": 0.949,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:27.867344+00:00"
+  },
+  "WBTCUSDT": {
+    "P0": 35000.0,
+    "T0": 209,
+    "volumen_usd": 4370039.0,
+    "ultimo_precio": 76021.81,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:28.552220+00:00"
+  },
+  "SUIUSDT": {
+    "P0": 0.5597,
+    "T0": 209,
+    "volumen_usd": 25206950.0,
+    "ultimo_precio": 0.9651,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:28.588376+00:00"
+  },
+  "TIAUSDT": {
+    "P0": 0.233,
+    "T0": 209,
+    "volumen_usd": 3814879.0,
+    "ultimo_precio": 0.3983,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:29.159982+00:00"
+  },
+  "ORDIUSDT": {
+    "P0": 0.626,
+    "T0": 209,
+    "volumen_usd": 24767008.0,
+    "ultimo_precio": 5.414,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:29.206035+00:00"
+  },
+  "TAOUSDT": {
+    "P0": 140.0,
+    "T0": 209,
+    "volumen_usd": 79725257.0,
+    "ultimo_precio": 249.1,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:30.809146+00:00"
+  },
+  "ZROUSDT": {
+    "P0": 0.311,
+    "T0": 209,
+    "volumen_usd": 3935703.0,
+    "ultimo_precio": 1.876,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:31.069767+00:00"
+  },
+  "RENDERUSDT": {
+    "P0": 0.426,
+    "T0": 209,
+    "volumen_usd": 7887771.0,
+    "ultimo_precio": 1.812,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:31.193341+00:00"
+  },
+  "TONUSDT": {
+    "P0": 0.554,
+    "T0": 209,
+    "volumen_usd": 9496619.0,
+    "ultimo_precio": 1.371,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:31.214335+00:00"
+  },
+  "BERAUSDT": {
+    "P0": 0.337,
+    "T0": 328,
+    "volumen_usd": 2550434.0,
+    "ultimo_precio": 0.417,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:32.867123+00:00"
+  },
+  "TRUMPUSDT": {
+    "P0": 1.5,
+    "T0": 209,
+    "volumen_usd": 10088807.0,
+    "ultimo_precio": 2.909,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:32.893236+00:00"
+  },
+  "KAITOUSDT": {
+    "P0": 0.2656,
+    "T0": 328,
+    "volumen_usd": 2021296.0,
+    "ultimo_precio": 0.4677,
+    "n_barras": 400,
+    "timestamp_scan": "2026-04-18T12:47:33.096472+00:00"
+  },
+  "ONDOUSDT": {
+    "P0": 0.2018,
+    "T0": 301,
+    "volumen_usd": 5582395.0,
+    "ultimo_precio": 0.2611,
+    "n_barras": 373,
+    "timestamp_scan": "2026-04-18T12:47:33.756166+00:00"
+  },
+  "VIRTUALUSDT": {
+    "P0": 0.2772,
+    "T0": 182,
+    "volumen_usd": 5891762.0,
+    "ultimo_precio": 0.7181,
+    "n_barras": 373,
+    "timestamp_scan": "2026-04-18T12:47:33.931189+00:00"
+  },
+  "BARDUSDT": {
+    "P0": 0.2109,
+    "T0": 22,
+    "volumen_usd": 56316206.0,
+    "ultimo_precio": 0.3192,
+    "n_barras": 213,
+    "timestamp_scan": "2026-04-18T12:47:35.522320+00:00"
+  },
+  "0GUSDT": {
+    "P0": 0.444,
+    "T0": 137,
+    "volumen_usd": 3584364.0,
+    "ultimo_precio": 0.585,
+    "n_barras": 209,
+    "timestamp_scan": "2026-04-18T12:47:35.554154+00:00"
+  },
+  "ASTERUSDT": {
+    "P0": 0.403,
+    "T0": 123,
+    "volumen_usd": 8517493.0,
+    "ultimo_precio": 0.668,
+    "n_barras": 195,
+    "timestamp_scan": "2026-04-18T12:47:35.879161+00:00"
+  },
+  "EULUSDT": {
+    "P0": 0.712,
+    "T0": 167,
+    "volumen_usd": 2257034.0,
+    "ultimo_precio": 1.422,
+    "n_barras": 188,
+    "timestamp_scan": "2026-04-18T12:47:35.919887+00:00"
+  },
+  "MMTUSDT": {
+    "P0": 0.1,
+    "T0": 0,
+    "volumen_usd": 2755032.0,
+    "ultimo_precio": 0.1339,
+    "n_barras": 166,
+    "timestamp_scan": "2026-04-18T12:47:36.221916+00:00"
+  }
+}

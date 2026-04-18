@@ -1,0 +1,38 @@
+{
+  "errores_unitarios": 0,
+  "detalle_errores": {
+    "niveles": 0,
+    "squareouts": 0,
+    "ciclos": 0,
+    "cardinals": 0,
+    "stop": 0,
+    "sigma": 0
+  },
+  "tasa_deteccion": 0.0,
+  "n_detectadas": 0,
+  "n_esperadas": 8,
+  "no_detectadas": [
+    90,
+    180,
+    270,
+    300,
+    360,
+    400,
+    450,
+    540
+  ],
+  "falsos_positivos": [],
+  "metricas_backtest": {
+    "E_norm": -1.0,
+    "WR": 0.25,
+    "RR": 4.374,
+    "Sharpe": 2.342,
+    "MDD": -0.05,
+    "n": 4,
+    "n_win": 1,
+    "n_loss": 3,
+    "pnl_medio": 0.0085,
+    "pnl_mediana": -0.0235,
+    "duracion_media": 186.2
+  }
+}

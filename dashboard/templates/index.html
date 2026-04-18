@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bot Gann-Jenkins v5.1 - Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg:#0d1117;--bg2:#161b22;--bg3:#21262d;
+    --border:#30363d;--text:#e6edf3;--text2:#8b949e;
+    --green:#3fb950;--red:#f85149;--yellow:#d29922;
+    --blue:#58a6ff;--purple:#bc8cff;--orange:#f0883e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:20px}
+  .header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:20px}
+  .header h1{font-size:1.4rem;font-weight:600}
+  .header h1 span{color:var(--blue)}
+  .badge{padding:4px 12px;border-radius:20px;font-size:0.8rem;font-weight:600;background:var(--bg3);border:1px solid var(--border)}
+  .badge.activo{border-color:var(--green);color:var(--green)}
+  .badge.escaneando{border-color:var(--yellow);color:var(--yellow)}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+  .grid3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:16px}
+  .kpi{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:14px}
+  .kpi .label{font-size:0.7rem;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px}
+  .kpi .value{font-size:1.6rem;font-weight:700;margin-top:2px}
+  .kpi .sub{font-size:0.7rem;color:var(--text2);margin-top:2px}
+  .pos-val{color:var(--green)}.neg-val{color:var(--red)}.neu-val{color:var(--blue)}
+  .panel{background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:12px}
+  .panel-header{padding:10px 14px;border-bottom:1px solid var(--border);font-size:0.82rem;font-weight:600;color:var(--text2);display:flex;justify-content:space-between;align-items:center}
+  .panel-body{padding:6px 0;max-height:260px;overflow-y:auto}
+  .panel-body::-webkit-scrollbar{width:4px}
+  .panel-body::-webkit-scrollbar-thumb{background:var(--border)}
+  table{width:100%;border-collapse:collapse;font-size:0.8rem}
+  th{padding:5px 12px;text-align:left;color:var(--text2);font-weight:500;border-bottom:1px solid var(--border)}
+  td{padding:6px 12px;border-bottom:1px solid var(--bg3)}
+  tr:hover td{background:var(--bg3)}
+  .comp{display:inline-block;width:18px;height:18px;border-radius:3px;font-size:0.6rem;font-weight:700;text-align:center;line-height:18px;margin:0 1px}
+  .comp.on{background:var(--green);color:#000}.comp.off{background:var(--bg3);color:var(--text2)}
+  .comp.cardinal{background:var(--purple);color:#000}
+  .btn-cerrar{background:none;border:1px solid var(--red);color:var(--red);padding:2px 8px;border-radius:4px;cursor:pointer;font-size:0.7rem}
+  .btn-cerrar:hover{background:var(--red);color:#000}
+  .sigma-bar-wrap{width:70px;height:7px;background:var(--bg3);border-radius:4px;overflow:hidden;display:inline-block}
+  .sigma-bar{height:100%;border-radius:4px;transition:width 0.3s}
+  .sigma-bar.high{background:var(--green)}.sigma-bar.med{background:var(--yellow)}.sigma-bar.low{background:var(--border)}
+  .log-entry{padding:3px 14px;font-size:0.75rem;border-bottom:1px solid var(--bg3);display:flex;gap:8px}
+  .log-ts{color:var(--text2);min-width:55px}
+  .alert-banner{background:#2d1b1b;border:1px solid var(--red);border-radius:6px;padding:10px 16px;margin-bottom:12px;font-size:0.82rem;color:var(--red)}
+  .dist-ok{color:var(--green)}.dist-warn{color:var(--yellow)}.dist-danger{color:var(--red)}
+  .mini-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px}
+  .mini-stat{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:8px 10px;text-align:center}
+  .mini-stat .ms-val{font-size:1.1rem;font-weight:600;margin-top:2px}
+  .mini-stat .ms-lbl{font-size:0.65rem;color:var(--text2);text-transform:uppercase}
+  .hist-bucket{display:flex;align-items:center;gap:8px;padding:4px 14px;font-size:0.8rem}
+  .hist-bar{height:16px;border-radius:3px;transition:width 0.3s;min-width:4px}
+  .log-filters{display:flex;gap:6px;padding:0 14px 8px}
+  .log-filters button{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:2px 8px;border-radius:4px;cursor:pointer;font-size:0.7rem}
+  .log-filters button.active{border-color:var(--blue);color:var(--blue)}
+  @media(max-width:1200px){.grid4{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.mini-stats{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <h1>Bot <span>Gann-Jenkins</span> v5.1</h1>
+    <div style="font-size:0.72rem;color:var(--text2);margin-top:2px" id="status-line">Cargando...</div>
+  </div>
+  <div style="display:flex;gap:12px;align-items:center">
+    <div class="badge" id="estado-badge">INICIANDO</div>
+  </div>
+</div>
+
+<div id="alert-area"></div>
+
+<!-- KPIs -->
+<div class="grid4">
+  <div class="kpi"><div class="label">Capital Paper</div><div class="value neu-val" id="kpi-capital">$10,000</div><div class="sub">Inicial: $10,000</div></div>
+  <div class="kpi"><div class="label">P&L Total</div><div class="value" id="kpi-pnl">0.00%</div><div class="sub" id="kpi-pnl-usd">$0.00</div></div>
+  <div class="kpi"><div class="label">E_norm en vivo</div><div class="value neu-val" id="kpi-enorm">-</div><div class="sub" id="kpi-trades">0 trades</div></div>
+  <div class="kpi"><div class="label">Posiciones</div><div class="value neu-val" id="kpi-pos">0/5</div><div class="sub" id="kpi-mdd">MDD: 0.00%</div></div>
+</div>
+
+<!-- Mini stats sesion -->
+<div class="mini-stats">
+  <div class="mini-stat"><div class="ms-lbl">Tiempo activo</div><div class="ms-val" id="ms-uptime">0m</div></div>
+  <div class="mini-stat"><div class="ms-lbl">Re-escaneos</div><div class="ms-val" id="ms-rescans">0</div></div>
+  <div class="mini-stat"><div class="ms-lbl">Simbolos</div><div class="ms-val" id="ms-symbols">0</div></div>
+  <div class="mini-stat"><div class="ms-lbl">Senales hoy</div><div class="ms-val" id="ms-signals">0</div></div>
+  <div class="mini-stat"><div class="ms-lbl">Evaluados</div><div class="ms-val" id="ms-evaluated">0</div></div>
+</div>
+
+<!-- Posiciones + Senales -->
+<div class="grid2">
+  <div class="panel"><div class="panel-header">POSICIONES ABIERTAS <span id="pos-count" style="color:var(--blue)">0</span></div>
+    <div class="panel-body"><table><thead><tr>
+      <th>Simbolo</th><th>Entrada</th><th>Stop</th><th>Actual</th><th>P&L</th><th>Dist.Stop</th><th>s</th><th></th>
+    </tr></thead><tbody id="tb-pos"><tr><td colspan="8" style="text-align:center;color:var(--text2);padding:18px">Sin posiciones</td></tr></tbody></table></div></div>
+  <div class="panel"><div class="panel-header">SENALES HOY <span id="sig-count" style="color:var(--green)">0</span></div>
+    <div class="panel-body"><table><thead><tr>
+      <th>Simbolo</th><th>s</th><th>Comp.</th><th>Estado</th>
+    </tr></thead><tbody id="tb-sig"><tr><td colspan="4" style="text-align:center;color:var(--text2);padding:18px">Sin senales</td></tr></tbody></table></div></div>
+</div>
+
+<!-- Equity + Distribucion sigma -->
+<div class="grid3">
+  <div class="panel"><div class="panel-header">EQUITY CURVE</div>
+    <div style="padding:12px;height:200px"><canvas id="equity-chart"></canvas></div></div>
+  <div class="panel"><div class="panel-header">DISTRIBUCION SIGMA</div>
+    <div class="panel-body" id="dist-sigma" style="padding:12px"></div></div>
+  <div class="panel"><div class="panel-header">HISTORIAL</div>
+    <div class="panel-body"><table><thead><tr><th>Simbolo</th><th>P&L</th><th>Causa</th></tr></thead>
+    <tbody id="tb-hist"></tbody></table></div></div>
+</div>
+
+<!-- Proximos eventos -->
+<div class="panel" style="margin-bottom:12px">
+  <div class="panel-header">PROXIMOS EVENTOS TEMPORALES (cuenta regresiva c2) <span id="ev-count" style="color:var(--green)">0</span></div>
+  <div class="panel-body"><table><thead><tr>
+    <th>Simbolo</th><th>s actual</th><th>Evento</th><th>Faltan</th><th>Fecha est.</th><th>s con c2</th><th>Senal?</th>
+  </tr></thead><tbody id="tb-eventos"><tr><td colspan="7" style="text-align:center;color:var(--text2);padding:14px">Calculando...</td></tr></tbody></table></div>
+</div>
+
+<!-- Top sigma + Log -->
+<div class="grid2">
+  <div class="panel"><div class="panel-header">TOP SIGMA (por sigma absoluta)</div>
+    <div class="panel-body"><table><thead><tr><th>Simbolo</th><th>s</th><th>Umbral</th><th>Comp.</th><th>Nivel</th><th>P0</th><th>dt</th></tr></thead>
+    <tbody id="tb-sigma"></tbody></table></div></div>
+  <div class="panel"><div class="panel-header">LOG</div>
+    <div class="log-filters">
+      <button class="active" onclick="setLogFilter('all',this)">Todo</button>
+      <button onclick="setLogFilter('SENAL',this)">Senales</button>
+      <button onclick="setLogFilter('ERROR',this)">Errores</button>
+    </div>
+    <div class="panel-body" id="log-panel"></div></div>
+</div>
+
+<script>
+const API='http://localhost:5050/api';
+let equityChart=null;let logFilter='all';let allLogs=[];
+
+function fmt(n,d=2){return n==null?'-':parseFloat(n).toFixed(d)}
+function fmtUSD(n){return n==null?'-':'$'+parseFloat(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function cc(n){return n==null?'':parseFloat(n)>=0?'pos-val':'neg-val'}
+function comp(a,l,card){return`<span class="comp ${a?(card?'cardinal':'on'):'off'}">${l}</span>`}
+function distClass(pct){return pct>3?'dist-ok':pct>1?'dist-warn':'dist-danger'}
+
+function setLogFilter(f,btn){logFilter=f;document.querySelectorAll('.log-filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderLogs()}
+function renderLogs(){const el=document.getElementById('log-panel');const filtered=logFilter==='all'?allLogs:allLogs.filter(l=>l.msg.includes(logFilter));
+  el.innerHTML=filtered.slice(0,50).map(l=>`<div class="log-entry"><span class="log-ts">${l.ts}</span><span>${l.msg}</span></div>`).join('')}
+
+function initEquityChart(){const ctx=document.getElementById('equity-chart').getContext('2d');
+  equityChart=new Chart(ctx,{type:'line',data:{labels:[],datasets:[{data:[],borderColor:'#3fb950',borderWidth:2,fill:false,pointRadius:0,tension:0.3}]},
+  options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{display:true,ticks:{color:'#8b949e',font:{size:9},maxTicksLimit:8}},y:{display:true,ticks:{color:'#8b949e',font:{size:9}},grid:{color:'#21262d'}}}}})}
+
+async function updEquity(){try{const r=await fetch(`${API}/equity`);if(!r.ok)return;const d=await r.json();
+  if(equityChart&&d.historial){equityChart.data.labels=d.historial.map(h=>h.timestamp);equityChart.data.datasets[0].data=d.historial.map(h=>h.capital);
+  const last=d.historial[d.historial.length-1];equityChart.data.datasets[0].borderColor=last&&last.pl_pct>=0?'#3fb950':'#f85149';equityChart.update('none')}}catch(e){}}
+
+async function updDistSigma(){try{const r=await fetch(`${API}/distribucion_sigma`);if(!r.ok)return;const d=await r.json();
+  const total=d.inactivos+d.observando+d.candidatos+d.senal||1;const el=document.getElementById('dist-sigma');
+  const items=[['Senal',d.senal,'var(--green)'],['Candidatos',d.candidatos,'var(--orange)'],['Observando',d.observando,'var(--yellow)'],['Inactivos',d.inactivos,'var(--border)']];
+  el.innerHTML=items.map(([l,n,c])=>`<div class="hist-bucket"><span style="min-width:80px">${l}</span><div class="hist-bar" style="width:${Math.max(4,n/total*200)}px;background:${c}"></div><span style="color:var(--text2)">${n}</span></div>`).join('')}catch(e){}}
+
+async function updCorr(){try{const r=await fetch(`${API}/correlaciones`);if(!r.ok)return;const d=await r.json();
+  const el=document.getElementById('alert-area');if(d.alertas&&d.alertas.length>0){el.innerHTML=d.alertas.map(a=>`<div class="alert-banner">ALERTA: ${a.par} correlacion ${a.correlacion} - riesgo concentrado</div>`).join('')}else{el.innerHTML=''}}catch(e){}}
+
+async function upd(){try{
+  const r=await fetch(`${API}/estado`);if(!r.ok)return;const d=await r.json();
+  const b=document.getElementById('estado-badge');b.textContent=d.estado||'?';
+  b.className='badge '+(d.estado==='ACTIVO'?'activo':d.estado==='ESCANEANDO'?'escaneando':'');
+  const p=d.paper||{};const ms=d.metricas_sesion||{};
+  // Status line
+  const uptime=ms.hora_inicio?Math.round((Date.now()-new Date(ms.hora_inicio).getTime())/60000)+'m':'?';
+  document.getElementById('status-line').textContent=`${d.estado} - ${d.n_simbolos||0} simbolos | Re-escaneo #${ms.n_reescaneos||0} | Activo ${uptime}`;
+  // KPIs
+  document.getElementById('kpi-capital').textContent=fmtUSD(p.capital_actual||10000);
+  const pnl=p.pnl_total_pct||0;const kp=document.getElementById('kpi-pnl');kp.textContent=(pnl>=0?'+':'')+fmt(pnl)+'%';kp.className='value '+cc(pnl);
+  document.getElementById('kpi-pnl-usd').textContent=fmtUSD(p.pnl_abierto_usd||0)+' abierto';
+  const en=p.e_norm;const ke=document.getElementById('kpi-enorm');ke.textContent=en!=null?fmt(en,4):'-';ke.className='value '+(en>=0?'pos-val':'neg-val');
+  document.getElementById('kpi-trades').textContent=(p.n_cerradas||0)+' trades';
+  document.getElementById('kpi-pos').textContent=(p.n_abiertas||0)+'/'+(p.max_posiciones||5);
+  document.getElementById('kpi-mdd').textContent='MDD: '+fmt((p.max_drawdown||0)*100)+'%';
+  // Mini stats
+  document.getElementById('ms-uptime').textContent=uptime;
+  document.getElementById('ms-rescans').textContent=ms.n_reescaneos||0;
+  document.getElementById('ms-symbols').textContent=d.n_simbolos||0;
+  document.getElementById('ms-signals').textContent=(d.senales_hoy||[]).length;
+  document.getElementById('ms-evaluated').textContent=ms.total_evaluados||0;
+  // Posiciones
+  document.getElementById('pos-count').textContent=p.n_abiertas||0;const tp=document.getElementById('tb-pos');
+  if(p.posiciones&&p.posiciones.length>0){tp.innerHTML=p.posiciones.map(x=>{
+    const distPct=x.stop>0&&x.actual>0?((x.actual-x.stop)/x.actual*100):0;const distCls=distClass(distPct);
+    const stopTxt=x.stop<x.actual*0.001?'<span style="color:var(--red)">N/A</span>':fmt(x.stop,4);
+    const distTxt=x.stop<x.actual*0.001?'<span class="dist-danger">Revisar</span>':`<span class="${distCls}">${fmt(distPct,1)}%</span>`;
+    return`<tr><td><b>${x.simbolo.replace('USDT','')}</b><span style="color:var(--text2)">/USDT</span></td>
+    <td>${fmt(x.entrada,4)}</td><td>${stopTxt}</td><td>${fmt(x.actual,4)}</td>
+    <td class="${cc(x.pnl_pct)}">${x.pnl_pct>=0?'+':''}${fmt(x.pnl_pct)}%</td>
+    <td>${distTxt}</td><td>${fmt(x.sigma,3)}</td>
+    <td><button class="btn-cerrar" onclick="cerrar('${x.id}',${x.actual})">X</button></td></tr>`}).join('')}
+  else{tp.innerHTML='<tr><td colspan="8" style="text-align:center;color:var(--text2);padding:18px">Sin posiciones</td></tr>'}
+  // Senales
+  const ss=d.senales_hoy||[];document.getElementById('sig-count').textContent=ss.length;const ts2=document.getElementById('tb-sig');
+  if(ss.length>0){ts2.innerHTML=ss.map(s=>{const c=s.componentes||{};
+    const p0='$'+Number(s.P0||0).toLocaleString('en-US',{maximumFractionDigits:0});
+    const rk=s.Rk?'$'+Number(s.Rk).toLocaleString('en-US',{maximumFractionDigits:0}):'?';
+    return`<tr><td><b>${s.simbolo.replace('USDT','')}</b>
+      <div style="font-size:0.68rem;color:var(--text2)">P0=${p0} R${s.k_nivel||'?'}=${rk} dist=${s.dist_nivel_pct||'?'}%</div></td>
+    <td>${fmt(s.sigma,4)}<div style="font-size:0.68rem;color:var(--text2)">umb=${s.umbral}</div></td>
+    <td>${comp(c.c1,'P',c.c1_cardinal)}${comp(c.c2,'T')}${comp(c.c3,'A')}${comp(c.c5_vol,'V')}</td>
+    <td style="color:${s.abierta?'var(--green)':'var(--text2)'}">${s.abierta?'ABIERTA':'sin capital'}</td></tr>`}).join('')}
+  else{ts2.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--text2);padding:18px">Sin senales</td></tr>'}
+  // Historial
+  const h=p.historial_reciente||[];const th=document.getElementById('tb-hist');
+  th.innerHTML=h.length>0?h.map(x=>`<tr><td>${x.simbolo.replace('USDT','')}</td><td class="${cc(x.pnl_pct)}">${x.pnl_pct>=0?'+':''}${fmt(x.pnl_pct)}%</td>
+    <td style="font-size:0.72rem;color:var(--text2)">${x.causa}</td></tr>`).join(''):'<tr><td colspan="3" style="text-align:center;color:var(--text2);padding:14px">Sin historial</td></tr>';
+  // Log
+  allLogs=d.log||[];renderLogs();
+}catch(e){}}
+
+async function updSigma(){try{const r=await fetch(`${API}/sigma`);if(!r.ok)return;const d=await r.json();
+  const e=Object.entries(d);const tb=document.getElementById('tb-sigma');
+  tb.innerHTML=e.slice(0,15).map(([s,v])=>{const pct=Math.min(100,(v.sigma/(v.umbral||0.5))*100);const c=v.sigma>=v.umbral?'high':v.sigma>=v.umbral*0.8?'med':'low';
+  const p0=v.P0?'$'+Number(v.P0).toLocaleString('en-US',{maximumFractionDigits:0}):'?';
+  return`<tr><td>${s.replace('USDT','')}</td><td><div class="sigma-bar-wrap"><div class="sigma-bar ${c}" style="width:${pct}%"></div></div> <span style="font-size:0.78rem">${v.sigma.toFixed(4)}</span></td>
+  <td style="color:var(--text2)">${v.umbral.toFixed(2)}</td>
+  <td>${comp(v.c1,'P',v.c1_cardinal)}${comp(v.c2,'T')}${comp(v.c3,'A')}${comp(v.c4,'Arc')}${comp(v.c5_vol,'V')}</td>
+  <td style="color:var(--text2)">${v.nivel||0}</td>
+  <td style="color:var(--text2);font-size:0.72rem">${p0}</td>
+  <td style="color:var(--text2);font-size:0.72rem">${v.dt||'?'}d</td></tr>`}).join('')}catch(e){}}
+
+async function cerrar(id,p){if(!confirm('Cerrar posicion '+id+'?'))return;
+  await fetch(`${API}/cerrar`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pos_id:id,precio:p})});await upd()}
+
+async function updEventos(){try{
+  const r=await fetch(`${API}/proximos_eventos`);if(!r.ok)return;const d=await r.json();
+  const tb=document.getElementById('tb-eventos');const n=document.getElementById('ev-count');
+  if(!d||d.length===0){tb.innerHTML='<tr><td colspan="7" style="text-align:center;color:var(--text2);padding:14px">Sin eventos proximos</td></tr>';n.textContent='0';return}
+  n.textContent=d.filter(e=>e.sera_senal).length;
+  tb.innerHTML=d.map(e=>{const f=e.proximo_evento.faltan;
+    const urg=f<=3?'color:var(--red);font-weight:700':f<=7?'color:var(--yellow);font-weight:600':'color:var(--text2)';
+    return`<tr><td><b>${e.simbolo.replace('USDT','')}</b></td>
+    <td>${e.sigma_actual.toFixed(4)}</td>
+    <td>${e.proximo_evento.nombre}</td>
+    <td style="${urg}">${f}d</td>
+    <td style="color:var(--text2);font-size:0.75rem">${e.proximo_evento.fecha_est}</td>
+    <td style="color:${e.sera_senal?'var(--green)':'var(--text2)'}">${e.sigma_con_c2.toFixed(4)}</td>
+    <td>${e.sera_senal?'<span style="color:var(--green)">SI</span>':'<span style="color:var(--text2)">No</span>'}</td></tr>`}).join('')}catch(e){}}
+
+initEquityChart();upd();updSigma();updEquity();updDistSigma();updCorr();updEventos();
+setInterval(upd,5000);setInterval(updSigma,10000);setInterval(updEquity,30000);setInterval(updDistSigma,30000);setInterval(updCorr,60000);setInterval(updEventos,60000);
+</script>
+</body>
+</html>

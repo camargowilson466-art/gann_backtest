@@ -1,0 +1,158 @@
+{
+  "version": "v2",
+  "P0": 10000.0,
+  "raiz_P0": 100.0,
+  "unidad_squareout": 100,
+  "niveles": {
+    "0": 10000.0,
+    "1": 10050.0625,
+    "2": 10100.25,
+    "3": 10150.5625,
+    "4": 10201.0,
+    "5": 10251.5625,
+    "6": 10302.25,
+    "7": 10353.0625,
+    "8": 10404.0,
+    "9": 10455.0625,
+    "10": 10506.25,
+    "11": 10557.5625,
+    "12": 10609.0,
+    "13": 10660.5625,
+    "14": 10712.25,
+    "15": 10764.0625,
+    "16": 10816.0,
+    "17": 10868.0625,
+    "18": 10920.25,
+    "19": 10972.5625,
+    "20": 11025.0
+  },
+  "squareouts": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800
+  ],
+  "ciclos_circulo": [
+    90,
+    180,
+    270,
+    360,
+    450,
+    540,
+    630,
+    720
+  ],
+  "stops_por_nivel": {
+    "R2": 9900.25,
+    "R4": 10000.0,
+    "R6": 10100.25,
+    "R8": 10201.0,
+    "R12": 10404.0
+  },
+  "correcciones": {
+    "105": 9801.25,
+    "200": 9900.0,
+    "320": 9999.25,
+    "380": 10098.99,
+    "430": 10299.96,
+    "480": 10299.96
+  },
+  "senales_esperadas": [
+    {
+      "barra": 90,
+      "precio": 10100.25,
+      "nivel_k": 2,
+      "tipo": "cardinal+ciclo90",
+      "vol_alto": true,
+      "debe_ejecutar": true,
+      "nota": "R2 cardinal, ciclo c=90"
+    },
+    {
+      "barra": 180,
+      "precio": 10201.0,
+      "nivel_k": 4,
+      "tipo": "cardinal+ciclo180",
+      "vol_alto": true,
+      "debe_ejecutar": true,
+      "nota": "R4 cardinal, ciclo c=180"
+    },
+    {
+      "barra": 185,
+      "precio": 10201.0,
+      "nivel_k": 4,
+      "tipo": "NO-SENAL sin volumen",
+      "vol_alto": false,
+      "debe_ejecutar": false,
+      "nota": "Mismo nivel R4, volumen bajo -> C5=False"
+    },
+    {
+      "barra": 270,
+      "precio": 10302.25,
+      "nivel_k": 6,
+      "tipo": "cardinal+ciclo270",
+      "vol_alto": true,
+      "debe_ejecutar": true,
+      "nota": "R6 cardinal, ciclo c=270"
+    },
+    {
+      "barra": 300,
+      "precio": 10302.25,
+      "nivel_k": 6,
+      "tipo": "squareout tau3",
+      "vol_alto": true,
+      "debe_ejecutar": true,
+      "nota": "tau3=300, precio en R6"
+    },
+    {
+      "barra": 360,
+      "precio": 10404.0,
+      "nivel_k": 8,
+      "tipo": "cardinal+ciclo360",
+      "vol_alto": true,
+      "debe_ejecutar": true,
+      "nota": "R8 cardinal, ciclo c=360"
+    },
+    {
+      "barra": 365,
+      "precio": 10404.0,
+      "nivel_k": 8,
+      "tipo": "NO-SENAL sin volumen",
+      "vol_alto": false,
+      "debe_ejecutar": false,
+      "nota": "Mismo nivel R8, sin volumen -> C5=False"
+    },
+    {
+      "barra": 400,
+      "precio": 10609.0,
+      "nivel_k": 12,
+      "tipo": "squareout tau4",
+      "vol_alto": true,
+      "debe_ejecutar": true,
+      "nota": "tau4=400, precio en R12"
+    },
+    {
+      "barra": 450,
+      "precio": 10609.0,
+      "nivel_k": 12,
+      "tipo": "ciclo450",
+      "vol_alto": true,
+      "debe_ejecutar": true,
+      "nota": "ciclo c=450, precio en R12"
+    },
+    {
+      "barra": 540,
+      "precio": 10816.0,
+      "nivel_k": 16,
+      "tipo": "ciclo540",
+      "vol_alto": true,
+      "debe_ejecutar": true,
+      "nota": "ciclo c=540, precio en R16"
+    }
+  ],
+  "n_deben_ejecutar": 8,
+  "n_no_deben": 2
+}

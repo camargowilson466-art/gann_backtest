@@ -1,0 +1,126 @@
+{
+  "P0": 10000.0,
+  "raiz_P0": 100.0,
+  "unidad_squareout": 100,
+  "niveles": {
+    "0": 10000.0,
+    "1": 10050.06,
+    "2": 10100.25,
+    "3": 10150.56,
+    "4": 10201.0,
+    "5": 10251.56,
+    "6": 10302.25,
+    "7": 10353.06,
+    "8": 10404.0,
+    "9": 10455.06,
+    "10": 10506.25,
+    "11": 10557.56,
+    "12": 10609.0,
+    "13": 10660.56,
+    "14": 10712.25,
+    "15": 10764.06,
+    "16": 10816.0
+  },
+  "squareouts": [
+    100,
+    200,
+    300,
+    400,
+    500,
+    600,
+    700,
+    800
+  ],
+  "ciclos_circulo": [
+    90,
+    180,
+    270,
+    360,
+    450,
+    540
+  ],
+  "senales_esperadas": [
+    {
+      "barra": 90,
+      "nivel_k": 2,
+      "tipo": "cardinal+ciclo90",
+      "precio": 10100.25,
+      "vol_alto": true,
+      "debe_ejecutar": true
+    },
+    {
+      "barra": 180,
+      "nivel_k": 4,
+      "tipo": "cardinal+ciclo180",
+      "precio": 10201.0,
+      "vol_alto": true,
+      "debe_ejecutar": true
+    },
+    {
+      "barra": 185,
+      "nivel_k": 4,
+      "tipo": "NO-SENAL sin volumen",
+      "precio": 10201.0,
+      "vol_alto": false,
+      "debe_ejecutar": false
+    },
+    {
+      "barra": 270,
+      "nivel_k": 6,
+      "tipo": "cardinal+ciclo270",
+      "precio": 10302.25,
+      "vol_alto": true,
+      "debe_ejecutar": true
+    },
+    {
+      "barra": 300,
+      "nivel_k": 6,
+      "tipo": "squareout tau_3",
+      "precio": 10302.25,
+      "vol_alto": true,
+      "debe_ejecutar": true
+    },
+    {
+      "barra": 360,
+      "nivel_k": 8,
+      "tipo": "cardinal+ciclo360",
+      "precio": 10404.0,
+      "vol_alto": true,
+      "debe_ejecutar": true
+    },
+    {
+      "barra": 365,
+      "nivel_k": null,
+      "tipo": "NO-SENAL fuera de nivel",
+      "precio": 10429.53125,
+      "vol_alto": true,
+      "debe_ejecutar": false
+    },
+    {
+      "barra": 400,
+      "nivel_k": 12,
+      "tipo": "squareout tau_4",
+      "precio": 10609.0,
+      "vol_alto": true,
+      "debe_ejecutar": true
+    },
+    {
+      "barra": 450,
+      "nivel_k": 12,
+      "tipo": "ciclo450",
+      "precio": 10609.0,
+      "vol_alto": true,
+      "debe_ejecutar": true
+    },
+    {
+      "barra": 540,
+      "nivel_k": 16,
+      "tipo": "ciclo540",
+      "precio": 10816.0,
+      "vol_alto": true,
+      "debe_ejecutar": true
+    }
+  ],
+  "senales_deben_ejecutar": 8,
+  "no_senales": 2
+}

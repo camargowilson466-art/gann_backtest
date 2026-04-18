@@ -1,0 +1,57 @@
+{
+  "capital_actual": 9890.032594667326,
+  "posiciones": {
+    "9BE5D685": {
+      "id": "9BE5D685",
+      "simbolo": "MOVRUSDT",
+      "precio_entrada": 2.251,
+      "stop_precio": 0.250333407390951,
+      "capital_asignado": 99.0,
+      "fecha_entrada": "2026-04-18T12:47:37.212812+00:00",
+      "sigma_entrada": 1.0,
+      "componentes": {
+        "c1": true,
+        "c1_cardinal": true,
+        "c2": true,
+        "c3": true,
+        "c4": true,
+        "c5_vol": true
+      },
+      "nivel_mercado": 0,
+      "precio_actual": 2.251,
+      "pnl_pct": 0.0,
+      "pnl_usd": 0.0,
+      "estado": "ABIERTA",
+      "causa_cierre": "",
+      "fecha_cierre": "",
+      "precio_cierre": 0.0
+    }
+  },
+  "historial": [
+    {
+      "id": "E47254FB",
+      "simbolo": "ZECUSDT",
+      "precio_entrada": 364.17,
+      "stop_precio": 327.00352256233225,
+      "capital_asignado": 100.0,
+      "fecha_entrada": "2026-04-13T21:41:27.131766+00:00",
+      "sigma_entrada": 0.8,
+      "componentes": {
+        "c1": true,
+        "c1_cardinal": false,
+        "c2": true,
+        "c3": true,
+        "c4": false,
+        "c5_vol": true
+      },
+      "nivel_mercado": 0,
+      "precio_actual": 324.23,
+      "pnl_pct": -0.10967405332674299,
+      "pnl_usd": -10.967405332674298,
+      "estado": "CERRADA",
+      "causa_cierre": "STOP_JENKINS",
+      "fecha_cierre": "2026-04-18T12:52:41.500640+00:00",
+      "precio_cierre": 324.23
+    }
+  ]
+}
